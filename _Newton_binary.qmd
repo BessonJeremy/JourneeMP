@@ -1,0 +1,58 @@
+```{python}
+
+import numpy as np
+#import matplotlib.pyplot as plt
+import plotly.graph_objects as go
+size1=20
+
+tc=5*10**2
+shift=0.03
+tune=0.00000000001
+trange=np.linspace(tc-shift-tune,tc-tune,100000)
+trange_=np.linspace(-10,0,100000)
+
+m=10**30
+M=2*m
+eta=m**2/(M)**2
+
+G=6.67*10**(-11)
+c=3*10**(8)
+
+v_r=0.5*(5*M*G*c/(eta*(tc-trange)))**(1/8)
+
+Mc=M*eta**(3/5)
+
+phi_orb=(c**3/G*(tc-trange)/(5*Mc))**(5/8)
+
+phi_0=np.pi/3
+
+h_r=4*M*eta*v_r**2*np.cos(2*phi_orb+phi_0)/(10**(38))
+
+omega_r=1/8*(c**3/(G*Mc))**(5/8)*(5/(tc-trange))**(3/8)
+
+
+fig = go.Figure(data=go.Scatter(x=trange_, y=h_r, line=dict(color="#1f3b73", width=3),name="time"))
+fig.update_yaxes(
+    range=[-3.5, 3.5],
+    linecolor="black", ticks="outside",
+    tickfont=dict(size=20)
+)
+fig.update_layout(
+    height=200,
+    width=600,
+#    plot_bgcolor="white",
+    paper_bgcolor="white",
+    font=dict(size=size1),
+    xaxis_title="time", yaxis_title="Amplitude",
+    margin=dict(l=200, r=1, t=20, b=20)
+)
+
+fig.show()
+
+
+```
+<!--     title=dict(
+#        text=f"Perturbations at τ = {a0:.3f}",
+        x=0.5, xanchor="center",
+        font=dict(size=size1*1.1)
+    ), -->

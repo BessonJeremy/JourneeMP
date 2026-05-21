@@ -1,0 +1,11 @@
+{
+  "hash": "68200cbb708cb56e0e98044e0ac69c43",
+  "result": {
+    "engine": "julia",
+    "markdown": "---\ntitle: \"\"\nauthor: \"\"\ndate: \"5/22/2021\"\nformat:\n    pptx:\n        slide-number: true\n        show-slide-number: all\n        menu:\n            side: right\n            width: wide\n        embed-resources: true #chalkboard: true\n        #progress: false\nengine: julia\nexecute:\n  echo: true\n  warning: false\n  message: false\n---\n\n## Getting up\n\n- Turn off alarm\n- Get out of bed\n\n## Going to sleep\n\n- Get in bed\n- Count sheep\n\n## Parametric Plots\n\nPlot function pair (x(u), y(u)). \nSee @fig-parametric for an example.\n\n<video autoplay loop muted playsinline>\n  <source src=\"anim_fps15.mp4\" type=\"video/mp4\">\n</video>\n\n",
+    "supporting": [
+      "presentations_files/figure-pptx"
+    ],
+    "filters": []
+  }
+}

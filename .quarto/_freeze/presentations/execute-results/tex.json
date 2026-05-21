@@ -1,0 +1,11 @@
+{
+  "hash": "b2d83c98130ca2cbea8873776976ff08",
+  "result": {
+    "engine": "julia",
+    "markdown": "---\ntitle: \"\"\nauthor: \"\"\ndate: \"5/22/2021\"\nformat: \n  html:\n    code-fold: true\nengine: julia\nexecute:\n  echo: true\n  warning: false\n  message: false\n---\n\n## Getting up\n\n- Turn off alarm\n- Get out of bed\n\n## Going to sleep\n\n- Get in bed\n- Count sheep\n\n### Parametric Plots\n\nPlot function pair (x(u), y(u)). \nSee @fig-parametric for an example.\n\n::: {#fig-plots .cell layout-ncol='2' execution_count=1}\n``` {.julia .cell-code}\nusing Plots\ndisplay(plot(sin, x -> sin(2x), 0, 2))\ndisplay(plot(x -> sin(4x), y -> sin(5y), 0, 2))\n```\n\n::: {.cell-output .cell-output-display}\n![Plot 1](presentations_files/figure-pdf/fig-plots-output-1.svg){#fig-plots-1}\n:::\n\n::: {.cell-output .cell-output-display}\n![Plot 2](presentations_files/figure-pdf/fig-plots-output-2.svg){#fig-plots-2}\n:::\n\nMultiple Plots\n:::\n\n\n\n<video autoplay loop muted playsinline>\n  <source src=\"anim_fps15.mp4\" type=\"video/mp4\">\n</video>\n\n",
+    "supporting": [
+      "presentations_files/figure-pdf"
+    ],
+    "filters": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "presentations.qmd": {
+    "presentations.html": "fe3858ac",
+    "presentations.tex": "a5a336ea",
+    "presentations.pptx": "d09da2db"
+  },
+  "presentations copy.qmd": {
+    "presentations copy.html": "6d85a545",
+    "presentations-copy.tex": "aa9c26c5"
+  },
+  "title-slide.qmd": {
+    "title-slide.html": "03d7d39a"
+  },
+  "presentations test.qmd": {
+    "presentations test.html": "3b42e5d0"
+  },
+  "diagrams.qmd": {
+    "diagrams.html": "13e44a82"
+  },
+  "test.qmd": {
+    "test.html": "841bf124"
+  },
+  "presentation.qmd": {
+    "presentation.html": "f96a196d"
+  }
+}

@@ -1,0 +1,23 @@
+---
+title: Basic interactive plot example
+date: January 2026
+---
+
+# Simple interactive sine wave
+
+This is a static document with one **interactive** plot powered by Plotly.js.
+
+First we load the packages and set the backend:
+
+```julia; echo=true
+#ENV["GKSwstype"] = "100"
+using Pkg,Plots,GLMakie,Serialization,Base.Threads, WGLMakie,Weave
+
+
+x = range(0, 10π, length=800)
+y_clean = sin.(x)
+y_noisy = y_clean .+ 0.12 .* randn(length(x))
+
+Plots.plot(x, y_clean)
+
+```

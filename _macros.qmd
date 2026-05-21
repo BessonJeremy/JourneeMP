@@ -1,0 +1,5 @@
+$$
+\def\Rn{\mathbb{R}^n}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\norma}[1]{\lVert #1 \rVert}
+$$

@@ -1,0 +1,871 @@
+---
+project:
+  type: website
+  output-dir: docs
+format:
+  revealjs: 
+    hash: false
+    slide-number: true
+    show-slide-number: all
+    css: [styles.css, template.css, environments.css, environmentsF.css, custom.css]
+    embed-resources: true
+    html-math-method: katex
+    katex:
+      macros:
+        - \norma: \lVert #1 \rVert
+    auto-fit: false
+    filters:
+      - manual-toc.lua
+    history: true
+    hash-type: title
+---
+
+
+# Non-normal dynamics of black hole perturbations in hyperboloidal slicings {#toc-slide .first-slide-title .unlisted data-roadmap-hide="true"}
+{{< include _macros.qmd >}}
+
+<div class="first-slide">
+<div class="first-slide-author">
+Jérémy Besson
+</div>
+
+<div class="first-slide-affiliation">
+Institut de Mathématiques de Bourgogne (UBE)<br>
+and <br>
+Albert-Einstein-Institute (Max Planck Gesellschaft)
+</div>
+
+<div class="first-slide-date">
+May 2026 · Journée d'Équipe
+</div>
+
+<div class="first-slide-affiliation">
+**Advisors:** JL. Jaramillo, D. Pook-Kolb, P. Bizoń
+</div>
+
+<div style="text-align: center; margin-top: 1.0em;">
+  <img src="logos/imb.png" style="height: 200px; margin: 0 30px;" />
+  <img src="logos/MPI-AEI.png" style="height: 200px; margin: 0 30px;" />
+</div>
+
+</div>
+
+```{r}
+library(deckroadmap)
+use_roadmap(
+  sections = c("Intro","Dynamics in hyperboloidal slicings", "Keldysh spectral expansions and pseudospectra", "Transients","Driven evolutions"),
+  font_size = "10px",
+  bottom = "5px",#"698px",
+#  active_color = "#ccd8f2",
+#  done_color = "#808793",
+#  todo_color = "#9ca3af",
+  style = "progress"  # Options: "pill", "minimal", or "progress"
+)
+```
+
+---
+
+```{=html}
+<script>
+(function () {
+  function patchRoadmapSections() {
+    var slides = document.querySelectorAll('.reveal .slides section');
+    var last = null;
+    slides.forEach(function (slide) {
+      var rm = slide.getAttribute('data-roadmap');
+      if (rm) {
+        last = rm;                                        // new section found → remember it
+      } else if (last && !slide.hasAttribute('data-roadmap-hide')) {
+        slide.setAttribute('data-roadmap', last);         // inherit from last known section
+      }
+    });
+  }
+
+  // Patch at DOMContentLoaded so attributes are set before Reveal / deckroadmap initialize
+  document.addEventListener('DOMContentLoaded', patchRoadmapSections);
+})();
+</script>
+```
+
+
+## Outline
+
+
+# Introduction {#introduction0 data-roadmap="Intro"}
+## Introduction {#introduction1 .unlisted}
+
+![](figures/illu_BBHM.png){width=550  height=220  style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Binary black hole merger</span> <span style="font-size: 0.5em;">(credit:M. Favata/SXS/K. Thorne)</span></p>
+<!--::: {layout="[40,-20,40]"}
+
+![Binary black hole merger](figures/merger.svg){#fig-surus}
+
+![Gravitational waveform](figures/waveform.svg){#fig-hanno}
+
+:::-->
+
+
+Problem: Linear scattering of a wave on a (spherically symmetric) black hole background
+
+The hyperboloidal approach casts the problem in terms of a **non-selfadjoint time generator** $\color{blue}{L}$
+$$\partial_\tau u(\tau,x) = i{\color{blue}L}u(\tau,x),\qquad u(\tau,x)\vert_{\tau=0}=u_0(x).$$
+
+- Theory of non-selfadjoint operators -> [spectral-domain]{style="color:green;"}
+- Time-domain non-modal transients -> [time-domain]{style="color:red;"}
+
+Complementary [time]{style="color:red;"} and [spectral]{style="color:green;"} domain descriptions of the **non-normal dynamics**.
+
+
+
+
+## Introduction {#introduction2 .unlisted}
+
+Topic: Linear scattering of a wave on a spherically symmetric black hole background
+
+<div style="--shiftY: 80px;">
+
+<span style="
+  display:inline-block;
+  transform: rotate(90deg);
+  color: red;
+  position: absolute;
+  top: calc(190px + var(--shiftY));
+  right: 330px;
+">
+  $$\xrightarrow{\hspace{1.5cm}}$$
+</span>
+
+<span style="
+  display:inline-block;
+  transform: rotate(120deg);
+  color: blue;
+  position: absolute;
+  top: calc(190px + var(--shiftY));
+  right: 500px;
+">
+  $$\xrightarrow{\hspace{1.8cm}}$$
+</span>
+<div style="
+  position: absolute;
+  top: calc(50px + var(--shiftY));
+  left: 250px;
+">
+$$
+\left(
+-\frac{\partial^2}{\partial t^2}
++ \frac{\partial^2}{\partial r_*^2}
+- {\color{blue}V^{even/odd}_\ell}
+\right)
+{\color{red}\Psi^{even/odd}} = 0
+$$
+</div>
+<!--S^{even/odd}(t,r_*)-->
+<a class='tooltip' style="
+  display:inline-block;
+  color: blue;
+  position: absolute;
+  font-family: 'Univers', sans-serif;
+  left: 110px;
+  top: calc(310px + var(--shiftY));
+">
+  <p><strong>Slow</strong> degrees of freedom:</p>
+  <ul>
+    <li>Korteweg-de Vries hierarchy</li>
+    <li>Darboux covariance</li>
+  </ul>
+</a>
+
+<a class='tooltip' style="
+  display:inline-block;
+  color: red;
+  position: absolute;
+  font-family: 'Univers', sans-serif;
+  left: 580px;
+  top: calc(310px + var(--shiftY));
+">
+  <p><strong>Fast</strong> degrees of freedom:</p>
+  <ul>
+    <li>Non-selfadjoint evolutions</li>
+    <li>Keldysh asymptotic expansions</li>
+    <li>Non-modal transients</li>
+  </ul>
+</a>
+
+
+<a class='tooltip' style="
+  display:inline-block;
+  color: black;
+  position: absolute;
+  font-family: 'Univers', sans-serif;
+  left: 470px;
+  top: calc(220px + var(--shiftY));font-size: 14px;
+">
+  <p>*wave mean flow approach*</p>
+</a>
+
+</div>
+
+
+## Introduction: a list of projects {#introduction3 .unlisted}
+
+- Spectral asymptotic resonant expansions $\xrightarrow{\hspace{0.5cm}}$ **[Besson]{style="color:blue;"} & [Jaramillo]{style="color:blue;"} 2025**
+  - Exceptional points $\xrightarrow{\hspace{0.5cm}}$ *in redaction*
+  - Convergence of the expansion: work with Bizoń, Pook-Kolb and [Jaramillo]{style="color:blue;"}
+- $H^p$-pseudospectra $\xrightarrow{\hspace{0.5cm}}$ **[Besson]{style="color:blue;"} & [Jaramillo]{style="color:blue;"} 2025**
+- Time-domain non-modal transients $\xrightarrow{\hspace{0.5cm}}$ **[Besson]{style="color:blue;"}, Carballo, Pantelidou & Withers 2025**
+  - Connection to Aretakis instability? no, but interesting
+- Driven evolutions and 'quadratic QNMs': work with [Jaramillo]{style="color:blue;"} and Pook-Kolb
+- Complex scaling: more-or-less abandoned
+- (m)KdV time-evolutions and self-similarity: work with Sopuerta, Lenzi, [Jaramillo]{style="color:blue;"} and [Vitel]{style="color:blue;"}
+- 'Damped oscillator': work with [Raffaelli]{style="color:blue;"} and [Jaramillo]{style="color:blue;"} 
+- The status of the algebraic special mode: work with [Ben Achour]{style="color:blue;"} and [Jaramillo]{style="color:blue;"}
+
+[IMB people in blue]{style="color:blue;"}
+
+**publications in bold text**
+
+
+
+## Introduction: bibliography {#introduction4 .unlisted}
+
+Spectral QNM decompositions:
+
+- Spectral expansions: Schwarzschild case **Ansorg and Macedo 2016**
+- Keldysh resonant expansions: discussed in **Al Sheikh's thesis 2022** and **Gasperin and Jaramillo 2022** but not implemented.
+
+Non-modal time-domain transients:
+
+- Turbulences in fluid mechanics: **Trefethen & Embree 2005**
+- Pseudospectrum and binary black hole merger transients: **Jaramillo 2022**
+- Transient superradiance: **Carballo, Pantelidou, Withers 2025**
+
+
+# Dynamics in hyperboloidal slicings {#dyn0 data-roadmap="Dynamics in hyperboloidal slicings"}
+## Black hole perturbations
+Formal metric perturbation expansion:
+$$ g_{\mu\nu}^\mathrm{exact}= g_{\mu\nu}^\mathrm{Schwar.} + \varepsilon h_{\mu\nu}^{(1)} + \varepsilon^2 h_{\mu\nu}^{(2)} +o(\varepsilon^2) $$
+
+This is injected into Einstein's equations:
+$$G_{\mu\nu}\left[g^\mathrm{exact}\right]=8\pi T_{\mu\nu},\qquad {\small \begin{align*} &G_{\mu\nu}^{(1)}[h^{(1)}]=0\\&G_{\mu\nu}^{(1)}[h^{(2)}]=-G_{\mu\nu}^{(2)}[h^{(1)},h^{(1)}]\end{align*}}$$
+
+:::: {.Proof title="" data-label="Black hole perturbation theory (first order, Schwarzschild)"}
+In the **proper gauge**, the components of $h_{\mu\nu}^{(1)}$ decouple and the problem reduces to the "master scalar" functions $\Psi^{even/odd}$ that satisfy the **Regge-Wheeler-Zerilli** equation
+$$
+\left(
+-\frac{\partial^2}{\partial t^2}
++ \frac{\partial^2}{\partial r_*^2}
+- V^{even/odd}_\ell(r_*)
+\right)
+\Psi^{even/odd}(t,r_*) = 0.
+$$
+::::
+
+:::: {.rmdtip}
+$V^{even}_\ell$ and $V^{odd}_\ell$ are related by a Darboux transformation $\Longrightarrow$ isospectrality
+::::
+
+
+## Black hole perturbation theory {.unlisted}
+
+:::: {.Lemma title="" data-label="Standard characterization of quasinormal modes"}
+Quasinormal modes are a **discrete set of modes** that appear when we impose the proper (outgoing) **boundary conditions** to the Regge-Wheeler-Zerilli equation.
+::::
+
+![](figures/QNM_Schwarzschild.svg){width="60%" style="display:block; margin:auto;" #fig-QNM_S}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Quasinormal modes of a Schwarzschild black hole (even and odd perturbations)</span> <span style="font-size: 0.5em;">       </span></p>
+
+
+## QNMs Schwarzschild-dS {.unlisted}
+
+![](figures/eigen_SdS.svg){#fig-AdS height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">QNM spectrum of asymptotically de Sitter black hole (Schwarzschild-dS)</span> <span style="font-size: 0.5em;">       </span></p>
+
+
+## QNMs Schwarzschild-AdS {.unlisted}
+
+![](figures/QNM_AdS.png){#fig-AdS height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">QNM spectrum of asymptotically Anti-de Sitter black hole (Schwarzschild-AdS)</span> <span style="font-size: 0.5em;">       </span></p>
+
+
+
+
+##  Hyperboloidal approach {.unlisted}
+::: {.columns style="align-items:center;"}
+::: {.column width="50%"}
+![](figures/infinity.png){#fig-infinity width="450" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Different infinities in our problem (credit: Al Sheikh, Macedo, Jaramillo)</span> <span style="font-size: 0.5em;">       </span></p>
+
+:::
+::: {.column width="50%"}
+
+![](figures/hyperbolo.png){#fig-hyperbolo width="384" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Illustration of a hyperboloidal slicing on a Penrose-Carter diagram </span> <span style="font-size: 0.5em;">   (credit: hyperboloid.al)    </span></p>
+
+:::
+:::
+
+:::: {.rmdNote}
+We obtain a singular Sturm-Liouville operator, boundary conditions become regularity conditions of the functions in the Banach space.
+::::
+
+
+
+##  Hyperboloidal approach
+
+:::: {.Proof title="" data-label="Cauchy slicing"}
+
+The equation in the (Cauchy) tortoise coordinates $(t,r_*)$ is 
+$$
+\left(
+-\frac{\partial^2}{\partial t^2}
++ \frac{\partial^2}{\partial r_*^2}
+- V^{even/odd}_\ell(r_*)
+\right)
+\Psi^{even/odd}(t,r_*) = 0.
+$$
+::::
+
+:::: {.Lemma data-label="Hyperboloidal slicing"}
+$$\begin{cases} t= \tau-h(x)\\ r_* = g(x). \end{cases}$$
+$g:[0,1]\xrightarrow{\hspace{0.4cm}}\overline{\mathbb{R}}$, we have a finite region of space but an infinite region of spacetime 
+
+$$\boxed{\partial_\tau u(\tau,x) = iLu(\tau,x)}\quad L=\frac{1}{i}\left(\begin{array}{c|c}
+0 & 1 \\\hline
+L_1 & L_2 
+\end{array}\right),\quad u = \left(\Psi^{even/odd},\partial_\tau\Psi^{even/odd}\right)^t $$
+
+where $L$ is acting on the appropriate Banach space.
+::::
+
+
+##  Hyperboloidal approach {.unlisted}
+
+![](figures/time_evol_Schwarzschild.mp4){#fig-psH10 height="550" style="display:block; margin:auto;"}
+<p style="text-align: center;">
+  <span style="font-size: 0.8em;">Time evolution in hyperboloidal slicings for Schwarzschild (Regge-Wheeler)</span>
+</p>
+
+
+
+##  Hyperboloidal approach {.unlisted}
+
+![](figures/time_evol_Schwarzschild.mp4){#fig-psH10 height="550" style="display:block; margin:auto;" data-autoplay="true"}
+<p style="text-align: center;">
+  <span style="font-size: 0.8em;">Time evolution in the Schwarzschild (Regge-Wheeler) case</span>
+</p>
+
+
+
+
+# Keldysh spectral expansions and pseudospectra {#sec-Keldysh .center style="align-items:center;" data-roadmap="Keldysh spectral expansions and pseudospectra"}
+
+
+## The normal (conservative) case {#subsec-Keldyshnormal0}
+
+:::: {.rmdtodo}
+Consider the dynamical system driven by the infinitesimal time-generator $H$ acting on the Banach space
+$$\begin{cases} \partial_t u = iHu\\ u(t,x)\vert_{t=0} = u_0(x). \end{cases}$$
+::::
+
+
+:::: {.Theorem data-latex="" title="" data-label="Theorem"}
+If $H$ is normal, then its eigenfunctions $\hat v_n$ form an orthonormal basis of the Hilbert space **wrt** the scalar product $\langle .,. \rangle_G$.
+
+Any solution can be written as a superposition of normal modes
+$$u(t,x) = \sum_{n=0}^\infty a_n \hat v_n(x) e^{i\omega_n t},$$
+where $a_n= \langle \hat v_n, u_0\rangle_G$ and $\{\omega_n\}_{n\in \mathbb{N}}$ are the eigenvalues associated to $\{\hat v_n\}_{n\in \mathbb{N}}$.
+::::
+
+
+## The normal (conservative) case {.unlisted}
+:::: {.Exercise data-label="Completeness"}
+In the normal case, the eigenfunctions are **complete**, i.e. any solution can be decomposed as a superposition of normal modes (eigenfunctions). 
+
+In the non-normal case, we don't have **completeness** in general unless we add further assumptions such as:
+
+- $C^\infty$ compactly supported initial data together with sufficiently large times (see Beyer 1998)
+- real-analytic initial data
+::::
+:::: {.rmdtip}
+**Completeness**: do the eigenfunctions span the vector space?
+
+**Convergence**: does the spectral expansion converge as a series?
+::::
+
+
+## QNMs as eigenfunctions {.unlisted}
+
+:::: {.rmdnote}
+
+We want to characterise QNMs as normalisable eigenfunctions of a non-selfadjoint operator $L$.
+
+::::
+
+:::: {.Theorem title="" data-label="**Warnick 2013** (asymptotically AdS and de Sitter black holes)"}
+
+Let $\mathcal{A}=\left.L\right\vert_{{H^p\times H^{p-1}}}$ be the infinitesimal time generator of the solution semigroup $\mathcal{S}(\tau)=e^{i\mathcal{A} \tau}$ on the Hilbert space $H^p\times H^{p-1}$ corresponding to a regular slicing of the black hole. Then for $\omega$ in the half-plane $\mathrm{Im}(\omega)\leq a+\left(\frac{1}{2}-p\right)\kappa$, either:
+
+- $\omega$ belongs to the resolvent set of $\mathcal{A}$, or, 
+- $\omega$ is an eigenvalue of $\mathcal{A}$ with finite multiplicity
+
+In other words, the spectrum of $\mathcal{A}$ consists in isolated points in horizontal bands of width $\kappa$ and $H^p$ regularity is needed to control the first $p$ bands.
+::::
+
+:::: {.rmdtip}
+Asymptotically flat case: Gevrey spaces (class of smooth $C^\infty$ functions that are not analytic)
+::::
+
+
+
+## Pseudospectra {.center}
+::: {.columns style="align-items:center;"}
+::: {.column width="55%"}
+::: {.Remark title="Perturbative definition"}
+$$\footnotesize{\sigma^\varepsilon(A)=\{\lambda\in\mathbb{C},\exists \delta A, \Vert \delta A \Vert \leq \varepsilon: \lambda\in \sigma(A+\delta A)\}}$$
+:::
+::: {.Example title="Resolvent definition"}
+$$\sigma^\varepsilon(A)=\{\lambda\in\mathbb{C}: \Vert (\lambda - A) \Vert \geq \varepsilon\}$$
+:::
+:::
+::: {.column width="45%"}
+
+![](figures/PS_selfadj.png){#fig-pssa height="400" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.75em;">Pseudospectrum of a self-adjoint operator</span> <span style="font-size: 0.4em;">    (credit: Macedo, Sheikh, Jaramillo 2022)      </span></p>
+
+
+
+:::
+:::
+
+
+
+
+
+## Pseudospectra {.unlisted}
+
+![](figures/PS_S.png){#fig-pS  height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Schwarzschild pseudospectrum (energy norm)</span> <span style="font-size: 0.5em;"> (credit: Macedo, Sheikh, Jaramillo 2022)      </span></p>
+
+
+
+
+## Pseudospectra {.unlisted}
+
+<style>
+.reveal .slides section .fragment.replace {
+  display: none;
+}
+.reveal .slides section .fragment.replace.current-fragment {
+  display: inline;
+}
+.reveal .slides section .fragment.replace {
+  white-space: nowrap;
+}
+</style>
+
+![](figures/PS_S.png){#fig-pS  height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Schwarzschild pseudospectrum (energy norm)</span> <span style="font-size: 0.5em;"> (credit: Macedo, Sheikh, Jaramillo 2022)      </span></p>
+
+
+<!-- red cross -->
+<div style="
+position: absolute;
+top: 50%;
+left: 50%;
+width: 120%;
+height: 8px;
+background: red;
+transform: translate(-50%, -50%) rotate(45deg);
+"></div>
+
+<div style="
+position: absolute;
+top: 50%;
+left: 50%;
+width: 120%;
+height: 8px;
+background: red;
+transform: translate(-50%, -50%) rotate(-45deg);
+"></div>
+
+
+## Pseudospectra {.unlisted}
+
+![](figures/H5_colorbar_fixed.svg){#fig-psH5 height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Pseudospectrum with Sobolev norm $H^{5}$</span> <span style="font-size: 0.5em;">      </span></p>
+
+## Pseudospectra {.unlisted}
+
+![](figures/H10_colorbar_fixed.svg){#fig-psH10 height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Pseudospectrum with Sobolev norm $H^{10}$</span> <span style="font-size: 0.5em;">   </span></p>
+
+
+## Pseudospectra {.unlisted}
+
+![](figures/H15_colorbar_fixed.svg){#fig-psH15 height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Pseudospectrum with Sobolev norm $H^{15}$</span> <span style="font-size: 0.5em;">   </span></p>
+
+
+## Pseudospectra {.unlisted}
+
+![](figures/H20_colorbar_fixed.svg){#fig-psH20 height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Pseudospectrum with Sobolev norm $H^{20}$</span> <span style="font-size: 0.5em;">   </span></p>
+
+
+## Pseudospectra {.unlisted}
+We chose a scalar product $\displaystyle \langle u_1,u_2 \rangle_{H^p} = \langle u_1,u_2 \rangle_{E} + \sum_{k=1}^p \langle \partial_x^k u_1,\partial_x^k u_2 \rangle_{E}$
+
+::: {.columns style="align-items:center;"}
+::: {.column width="50%"}
+
+![](figures/H20_sampling.png){#fig-psconv height="400" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">$H^{20}$-pseudospectrum $-\log_{10}\Vert (L-\omega)^{-1}\Vert_{H^p}$</span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+::: {.column width="50%"}
+
+![](figures/conv_test.png){#fig-psconvtest height="400" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Convergence test for the sampling point on the left panel</span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+:::
+
+
+##  Keldysh expansion (non-normal case)
+:::: {.Remark data-label="How Keldysh intervenes"}
+Dynamical problem:
+$$\partial_\tau u=iLu$$
+
+Laplace transform:
+$$\hat u(s,x)=-(iL-s)^{-1}u_0=-F(s)^{-1}u_0,\qquad F(s):=iL-s$$
+where $s=i\omega$, Keldysh provides an expansion of the resolvent
+$$-F(s)^{-1}= \sum_n \frac{v_n \langle\alpha_n,.\rangle}{s-i\omega_n} + H(s)$$
+where $H$ a holomorphic remainder.
+::::
+
+##  Keldysh expansion (non-normal case){.unlisted}
+
+:::: {.Theorem title="" data-label="Keldysh's theorem (simple eigenvalues case)"}
+Assume $F:\Omega\to \mathcal{L}(\mathcal{H},\mathcal{K})$ is Fredholm of index $0$, $\rho(F)\neq \emptyset$ and $F$ holomorphic on a domain $\Omega\subseteq \mathbb{C}$ where $\mathcal{H}$ and $\mathcal{K}$ are Banach spaces.
+
+We consider a finite number of simple eigenvalues $(\omega_n)_{n\in\{1,...,N\}}$ within some contour, we have
+$$\forall n\in\{1,...,N\},\qquad F(\omega_n){\color{blue}v_n}=0,\qquad F(\omega_n)^t {\color{red}\alpha_n}=0, \qquad {\color{red}\alpha_n}^t F'(\omega_n){\color{blue}v_n}=1.$$
+
+
+$$F(\omega)^{-1}=\sum_{n=1}^{N}\frac{1}{\omega - \omega_n} {\color{blue}v_n} \langle{\color{red}\alpha_n},.\rangle + H(\omega),$$
+
+for $\omega\notin \mathcal{U} \setminus \{\omega_1,\omega_2,...,\omega_{N}\}$ where $\mathcal{U}$ is an open neightborhood inside the contour and $H$ is holomorphic.
+
+
+
+
+<!-- $$F(\omega)^{-1}=\sum_{n=0}^{N}\frac{1}{\omega - \omega_n} \vert v_n \rangle \langle \alpha_n\vert + H(\omega)$$
+
+($F\in \mathbb{H}(\Omega,\mathcal{F}(\mathcal{H},\mathcal{K}))$ and $\rho(F)\neq \emptyset$)
+
+
+
+$$\begin{align*}&L\color{blue}{v_n}=\omega_n \color{blue}{v_n}\\&L^t \color{red}{\alpha_n} = \omega_n \color{red}{\alpha_n}\end{align*},\qquad \color{blue}{v_n}\in \mathcal{H}, \color{red}{\alpha_n}\in \mathcal{H}^*$$
+
+We build an asymptotic resonant expansion over a **finite number of QNMs**, formally,
+$$u(\tau,x) \sim \sum_{n} \mathcal{A}_n(x) e^{i\omega_n \tau}$$
+
+with Lax-Phillips amplitudes $\mathcal{A}_n(x) = \langle \color{red}{\alpha_n},u_0 \rangle \color{blue}{v_n(x)}$ with the condition $\langle \color{red}{\alpha_n} , \color{blue}{v_n}\rangle=1$. -->
+::::
+
+
+
+
+##  Keldysh expansion (non-normal case) {.unlisted}
+
+:::: {.Proof title="" data-label="Keldysh (simple eigenvalues case)"}
+We assume $L$ can be diagonalised (simple eigenvalues) 
+$$\begin{align*}&L{\color{blue}v_n}=\omega_n \color{blue}{v_n}\\&L^t {\color{red}\alpha_n} = \omega_n \color{red}{\alpha_n}\end{align*},\qquad \color{blue}{v_n}\in \mathcal{H}, \color{red}{\alpha_n}\in \mathcal{H}^*$$
+
+We build an asymptotic resonant expansion over a **finite number of QNMs**, formally,
+$$u(\tau,x) \sim \sum_{n} \mathcal{A}_n(x) e^{i\omega_n \tau}$$
+
+with Lax-Phillips amplitudes $\mathcal{A}_n(x) = \langle {\color{red}\alpha_n},u_0 \rangle \color{blue}{v_n(x)}$ with the condition $\langle {\color{red}\alpha_n} , {\color{blue}v_n}\rangle=1$
+::::
+
+:::: {.rmdNote}
+Consider normalised eigenfunctions $\color{olive}{w_n}$ of the adjoint $L^\dagger$ *wrt* a scalar product $\langle .,. \rangle_G$, then $\langle {\color{olive}{w_n}},u_0 \rangle_G = \langle {\color{red}{\alpha_n}},u_0 \rangle$ is 'invariant', i.e. not depending on the scalar product.
+<!--This is usually presented using a scalar product $\langle .,. \rangle_G$ instead of a dual pairing $\langle .,. \rangle$ 
+(see Gasperín and Jaramillo 2022) -->
+
+::::
+
+##  Keldysh expansion (non-normal case) {.unlisted}
+
+:::: {.Proof title="" data-label="Lax-Phillips asymptotic expansion"}
+Formally,
+$$u(\tau,x) \sim \sum_{n} \mathcal{A}_n(x) e^{i\omega_n \tau},$$
+
+the '$\sim$' sign means we have the following bound
+$$ \left\Vert u(\tau,x) - \sum_{n=0}^{N-1}{}^{'} \mathcal{A}_n(x) e^{i\omega_n \tau} \right\Vert \leq C(N,L) \Vert u_0\Vert e^{-\mathrm{Im}(\omega_N)\tau}$$
+
+Assessing the convergence of the asymptotic expansion means assessing $C(N,L)$ as $N$ increases.
+::::
+
+
+##  Keldysh expansions: matrix vs operator {.unlisted}
+:::: {.Lemma data-label="Matrix case: trivial Keldysh decomposition"}
+<!--\forall n\in \llbracket 0,N-1\rrbracket \quad  v_n,\alpha_n \in \mathbb{C}^{N},\qquad-->
+$$\mathcal{A}_n(x)=\langle\alpha_n,u_0\rangle v_n(x), \qquad \langle\alpha_i,v_j\rangle=\delta_{ij}$$
+The families of vectors $\{v_n\}_{n\in \llbracket 0,N-1\rrbracket}$ and $\{\alpha_n\}_{n\in \llbracket 0,N-1\rrbracket}$ are bases, $x\in\mathbb{C}^{K}$ and we have the decomposition $\displaystyle u(\tau,x) = \sum_{n=0}^{N-1}{}^{'} \mathcal{A}_n(x) e^{i\omega_n \tau}=\mathrm{exp}\left(iL\tau\right)\cdot u_0.$
+::::
+:::: {.Lemma data-label="Differential operator case: asymptotic resonant Keldysh expansion"}
+We have the following agnostic asymptotic resonant Keldysh expansion
+$${\small u(\tau,x) = \sum_{n=0}^{N-1}{}^{'} \mathcal{A}_n(x) e^{i\omega_n \tau} + E_N(\tau;u_0)(x),\quad       \left\Vert E_N(\tau;u_0)\right\Vert \leq C(N,L) \Vert u_0\Vert e^{-\mathrm{Im}(\omega_N)\tau}.}$$
+:::: 
+
+
+##  Keldysh expansions: recovering tails {.unlisted}
+
+![](figures/Schwarzschild_Keldysh_tails.png){#fig-Stail height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">We recover tails by summing over branch-cut eigenvalues. </span> <span style="font-size: 0.5em;">   </span></p>
+
+
+## Convergence 
+
+:::: {.Lemma data-label="Convergence and definition problem"}
+
+Numerically, we compute eigenvalues, disregarding regularity. 
+
+Same remark for spectral expansions (i.e. eigenvalues $\omega_n$, Lax-Phillips amplitudes  $\mathcal{A}_n$).
+$$\sum_{n=0}^{N-1}{}^{'} \mathcal{A}_n(x) e^{i\omega_n \tau}$$
+
+What price do we pay if some of the functions $\mathcal{A}_n$ are not proper eigenfunctions of $L$?
+
+::::
+
+:::: {.Exercise data-label="Claim"}
+If you don't 'control' regularity, then you don't have the Lax-Phillips bound on the error ($\Rightarrow C(N,L)$ becomes infinite).  
+::::
+
+## Convergence {.unlisted}
+
+<style>
+.reveal .slides section .fragment.replace {
+  display: none;
+}
+.reveal .slides section .fragment.replace.current-fragment {
+  display: inline;
+}
+.reveal .slides section .fragment.replace {
+  white-space: nowrap;
+}
+</style>
+:::: {.LemmaF data-label="Convergence"}
+[$$\left\Vert E_N(\tau;u_0)\right\Vert \leq C(N,L) \Vert u_0\Vert e^{-\mathrm{Im}(\omega_N)\tau}$$]{.fragment .replace data-fragment-index="0"} [$$\frac{\left\Vert E_N(\tau;u_0)\right\Vert}{\Vert u_0\Vert} \leq C(N,L)  e^{-\mathrm{Im}(\omega_N)\tau}$$]{.fragment .replace data-fragment-index="1"} [$$\sup_{u_0\in \mathcal{H}}\frac{\left\Vert E_N(\tau;u_0)\right\Vert}{\Vert u_0\Vert} \leq C(N,L)  e^{-\mathrm{Im}(\omega_N)\tau}$$]{.fragment .replace data-fragment-index="2"} [$$\left\Vert E_N(\tau;.)\right\Vert \leq C(N,L)  e^{-\mathrm{Im}(\omega_N)\tau}$$]{.fragment .replace data-fragment-index="3"}  <!--[$$x^2 + 2x + 1$$]{.fragment .replace data-fragment-index="4"}-->
+<!--Consider $N=10$ QNMs, we calculate the Lax-Philips amplitudes, the time evolution and ${\displaystyle E_N(\tau,x;u_0)=u(\tau,x)- \sum_{n=0}^{N-1} \mathcal{A}_n^\pm(x) e^{i\omega_n^\pm\tau}}$.-->
+
+::::
+
+Numerical result: $\left\Vert E_{\color{purple}N}(\tau;.)\right\Vert_{H^{\color{blue}p}}$ diverges numerically if ${\color{purple}N}\leq {\color{blue}p}$ (note: $\tau$ fixed).
+
+
+::: {layout="[35,-10,35]"}
+
+![Energy norm of the error $E_1$](figures/divergence_CR_H1.png){#fig-H1-CR}
+
+![$H^{15}$ norm of the error $E_1$](figures/convergence_CR_H15.png){#fig-H15-CR}
+
+:::
+
+
+
+
+## Recap spectral expansions and pseudospectra {.unlisted}
+
+:::: {.Theorem title="" data-label="Definition problem"}
+The hyperboloidal approach casts the scattering problem in terms of a non-selfadjoint time-generator.
+$$\partial_\tau u = iL u.$$ 
+QNMs are eigenfunctions of $L\vert_{H^p\times H^{p+1}}$ according to Warnick 2013.
+::::
+::: {.columns}
+::: {.column width="50%"}
+::: {.Lemma title="Sobolev pseudospectra"}
+The energy pseudospectrum is not numerically convergent but using $H^p$ norms, we achieve convergence in bands.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.Example title="Asymptotic expansion"}
+We have a Keldysh prescription for Lax-Phillips resonant expansions. 
+The assessment of its convergence is tied to the definition problem and regularity.
+:::
+:::
+:::
+
+
+
+
+
+
+# Transients {data-roadmap="Transients"}
+
+
+## Transients: definitions {.unlisted}
+
+We introduce the growth function $G:\mathbb{R}_+\xrightarrow{\hspace{0.4cm}}\mathbb{R}$, it corresponds to the maximum possible amplification with the norm $\Vert.\Vert$,
+
+$$G(\tau):=\Vert e^{iL\tau} \Vert= \sup_{u_0\in \mathcal{H}} \frac{\Vert e^{iL\tau}u_0\Vert}{\Vert u_0\Vert}$$
+
+
+
+
+:::: {.Lemma data-label="Transient growth as a smoking gun for non-normal dynamics"}
+If at any time $\tau$, we have $G\geq 1$, then $L$ is a non-normal operator. The reason why $G$ can increase is because the **spectral theorem doesn't apply** and eigenfunctions can interfere constructively.  
+::::
+
+## Transients  {.unlisted}
+We note $\lambda_\mathrm{max}$ the fastest decaying mode and the matrix norm $\Vert .\Vert$. We have a lower bound
+$${\color{blue}e^{-\lambda_\mathrm{max}\tau}} \leq G(\tau), \qquad  \lambda_\mathrm{max}\in \mathbb{R}_+^{*},$$
+and an upper bound
+$$G(\tau) = \left\Vert V e^{i\tau D} V^{-1}\right\Vert \leq {\color{red}\left\Vert V\right\Vert \left\Vert V^{-1}\right\Vert} {\color{blue}e^{-\lambda_\mathrm{max}\tau}}. $$
+Therefore
+$${\color{blue}e^{-\lambda_\mathrm{max}\tau}} \leq G(\tau) \leq {\color{red}\left\Vert V\right\Vert \left\Vert V^{-1}\right\Vert}  {\color{blue}e^{-\lambda_\mathrm{max}\tau}}, $$
+where $\kappa = \left\Vert V\right\Vert \left\Vert V^{-1}\right\Vert$ is the condition number. 
+
+#### If $\kappa=1$ then the energy amplification is controlled by the least stable eigenvalue {.unlisted}
+####   If $\kappa>1$ then the interferences between eigenvectors can yield considerable amplifications {.unlisted}
+
+
+
+
+## Transient growth {#subsec-mosaic .center .unlisted}
+
+
+::: {.columns}
+::: {.column width="50%"}
+
+![](figures/transients_E_to_H15.png){#fig-transientsmosaic height="350" width="550" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">$H^{p}$-transients</span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+::: {.column width="50%"}
+
+![](figures/u_opt.png){#fig-uopt height="350" width="550" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">Optimal initial data that achieves the maximum amplification</span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+:::
+- $H^p$-norms: transient growth: (`initial peak'). 
+- Energy norm: no growth 
+
+The absence of growth is unexpected because it usually characterises conservative systems, how can that be?
+
+
+
+
+
+## Transient growth {#subsec-tr1 .unlisted}
+
+![](figures/transient H5.mp4){#fig-psH10 height="600" style="display:block; margin:auto;"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">$H^{5}$-transients</span> <span style="font-size: 0.5em;">   </span></p>
+
+
+
+
+## Transient growth {#subsec-tr2 .unlisted}
+
+![](figures/transient H5.mp4){#fig-psH10 height="600" style="display:block; margin:auto;" data-autoplay="true"}
+<p style="text-align: center;"><span style="font-size: 0.8em;">$H^{5}$-transients</span> <span style="font-size: 0.5em;">   </span></p>
+
+
+
+
+
+## No growth with energy norm 
+::: {.columns}
+::: {.column width="50%"}
+
+![](figures/transient_energy.png){#fig-trnrj height="250" style="display:block; margin:auto;"} <p style="text-align: center;"><span style="font-size: 0.8em;">Growth function $G$ with energy norm</span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+
+::: {.column width="50%"}
+We show the flux satisfies 
+$$\frac{dE}{d\tau}=-(\vert \partial_\tau \phi(b)\vert^2+\vert \partial_\tau \phi(b)\vert^2) \times \mathrm{const.}$$
+There are only boundary terms whereas Sobolev norms yield additional non-boundary terms that allow growth.
+:::
+:::
+
+::: {.columns}
+::: {.column width="50%"}
+
+![](figures/phi_energy.mp4){#fig-trnrj height="300" style="display:block; margin:auto;"} <p style="text-align: center;"><span style="font-size: 0.8em;"> Time-evolved optimal function </span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+
+::: {.column width="50%"}
+
+![](figures/psi_energy.mp4){#fig-trnrj height="300" style="display:block; margin:auto;"} <p style="text-align: center;"><span style="font-size: 0.8em;"> Time-evolved optimal function $\psi=\partial_\tau \phi$ </span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+:::
+
+
+
+## No growth with energy norm {.unlisted}
+::: {.columns}
+::: {.column width="50%"}
+
+![](figures/transient_energy.png){#fig-trnrj height="250" style="display:block; margin:auto;"} <p style="text-align: center;"><span style="font-size: 0.8em;">Growth function $G$ with energy norm</span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+
+::: {.column width="50%"}
+We show the flux satisfies 
+$$\frac{dE}{d\tau}=-(\vert \partial_\tau \phi(b)\vert^2+\vert \partial_\tau \phi(b)\vert^2) \times \mathrm{const.}$$
+There are only boundary terms whereas Sobolev norms yield additional non-boundary terms that allow growth.
+:::
+:::
+
+::: {.columns}
+::: {.column width="50%"}
+
+![](figures/phi_energy.mp4){#fig-trnrj height="300" style="display:block; margin:auto;" data-autoplay="true"} <p style="text-align: center;"><span style="font-size: 0.8em;"> Time-evolved optimal function </span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+
+::: {.column width="50%"}
+
+![](figures/psi_energy.mp4){#fig-trnrj height="300" style="display:block; margin:auto;" data-autoplay="true"} <p style="text-align: center;"><span style="font-size: 0.8em;"> Time-evolved optimal function $\psi=\partial_\tau \phi$ </span> <span style="font-size: 0.5em;">   </span></p>
+
+:::
+:::
+
+# Driven evolutions {data-roadmap="Driven evolutions"}
+
+## Driven evolutions {.unlisted}
+
+:::: {.Exercise title="Driven evolution, 'second-order QNMs'"}
+$$u(\tau,x)=u^{(1)}(\tau,x)+\varepsilon u^{(2)}(\tau,x) + o(\varepsilon)$$
+
+First order problem (source-free evolution):
+$$(\partial_\tau -iL)u^{(1)}(\tau,x)=1,\qquad u^{(1)}(\tau,x)\vert_{\tau=0}=u_0^{(1)}(x)$$
+Second order problem (driven evolution):
+$$(\partial_\tau -iL)u^{(2)}(\tau,x)=S(\tau,x;u^{(1)}),\qquad u^{(2)}(\tau,x)\vert_{\tau=0}=u_0^{(2)}(x)$$
+
+$S$ is quadratic in $u^{(1)}$
+
+::::
+
+
+## Driven evolutions {.unlisted}
+
+:::: {.Exercise title="Driven evolution, 'second-order QNMs'"}
+$$\displaystyle S\left(\tau,x;u^{(1)}\right)=\sum_{k\ell}a_{k\ell}v_k(x)v_\ell(x)e^{i(\omega_k+\omega_\ell)\tau}$$
+
+$$
+u(\tau,x)\sim \sum_n\left\{\left[a_n^{(1)}+\varepsilon\left(a_n^{(2)}-\sum_{k\ell}a_{n,k\ell}^{(2)}\right)\right] e^{i\omega_n\tau} + \varepsilon \sum_{k\ell}a_{n,k\ell}^{(2)}e^{i(\omega_k+\omega_\ell)\tau}\right\}v_n(x)
+$$
+
+$$\begin{cases}
+    a_n^{(1)}=\left\langle\alpha_n,u_0^{(1)}\right\rangle\\
+    a_n^{(2)}=\left\langle\alpha_n,u_0^{(2)}\right\rangle\\
+    a_{n,k\ell}^{(2)}=i\frac{a_{k\ell}}{\omega_n-\omega_k-\omega_\ell}\left\langle\alpha_n,v_kv_\ell\right\rangle
+\end{cases}$$
+:::

@@ -1,0 +1,42 @@
+.MathJax_CHTML {
+    font-size: 150% !important;
+}
+
+.collaborators {
+  font-size: 0.8em;
+  margin-top: 1em;
+  color: #555;
+}
+
+.reveal section:not(.present) .title-only {
+  display: none;
+}
+
+/* Title text */
+.reveal .title-slide h1 {
+  font-size: 2.6em;   /* adjust freely */
+}
+
+/* Author / affiliation */
+.reveal .title-slide p {
+  font-size: 1.4em;
+}
+
+.reveal .title-slide .title-logos {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* Logo images */
+.reveal .title-slide .title-logos img {
+  height: 10px;   /* BIG logos */
+  max-width: none;
+}
+
+.reveal .title-slide .title-logos {
+  margin-top: 3rem;
+}
+

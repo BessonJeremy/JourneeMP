@@ -1,0 +1,358 @@
+/* ------------------------------------------ */
+/*             Design Enviroments             */
+/* ------------------------------------------ */
+
+.rmdWarningF,.rmdwarningF {
+  border: 1px solid #FF7300!important;
+  background: #FFF2F0!important;
+}
+
+.rmdNoteF, .rmdnoteF {
+  border: 1px solid #E90649!important;
+  background: #FFECEE!important;
+}
+
+.rmdTipF, .rmdtipF {
+  border: 1px solid #62BD19!important;
+  background: #DFFFD4!important;
+}
+
+.rmdThinkF, .rmdthinkF {
+  border: 1px solid #116656!important;
+  background: #BEF9E9!important;
+}
+
+.rmdTodoF, .rmdtodoF {
+  border: 1px solid #009EE2!important;
+  background: #EDF5FF!important;
+}
+
+.rmdRedF, .rmdredF {
+  border: 1px solid #E90649!important;
+  background: #FFECEE!important;
+}
+
+.rmdThinkF, .rmdWarningF, .rmdNoteF, .rmdTipF, .rmdTodoF, .rmdthinkF, .rmdwarningF, .rmdnoteF, .rmdtipF, .rmdtodoF, .rmdredF, .rmdRedF {
+  border-left-width: 10px!important;
+  border-radius: 5px!important;
+  padding-left: 0.5em!important;
+  padding-right: 0.5em!important;
+  margin: 1em 0!important;
+}
+
+.rmdWarningF::before {
+  display: block!important;
+  content: "Warning"!important;
+  color: #FF7300!important;
+  font-size: 1.1em!important;
+  font-weight: bold!important;
+  margin-bottom: 0.25em!important;
+}
+
+.rmdNoteF::before {
+  display: block!important;
+  content: "Note"!important;
+  color: #E90649!important;
+  font-size: 1.1em!important;
+  font-weight: bold!important;
+  margin-bottom: 0.25em!important;
+}
+
+.rmdTipF::before {
+  display: block!important;
+  content: "Tip"!important;
+  color: #62BD19!important;
+  font-size: 1.1em!important;
+  font-weight: bold!important;
+  margin-bottom: 0.25em!important;
+}
+
+.rmdThinkF::before {
+  display: block!important;
+  content: "Think"!important;
+  color: #116656!important;
+  font-size: 1.1em!important;
+  font-weight: bold!important;
+  margin-bottom: 0.25em!important;
+}
+
+.rmdTodoF::before {
+  display: block!important;
+  content: "To Do"!important;
+  color: #009EE2!important;
+  font-size: 1.1em!important;
+  font-weight: bold!important;
+  margin-bottom: 0.25em!important;
+}
+
+.rmdRedF::before {
+  display: block!important;
+  content: "Note"!important;
+  color: #E90649!important;
+  font-size: 1.1em!important;
+  font-weight: bold!important;
+  margin-bottom: 0.25em!important;
+}
+
+
+
+/* ------------------------------------------ */
+/*               Math Enviroments             */
+/* ------------------------------------------ */
+
+/* 
+:root {
+    --thm: "Theorem ";
+    --defn: "Definition ";
+    --lem: "Lemma ";
+    --cor: "Corollary ";
+    --prop: "Proposition ";
+    --exer: "Exercise ";
+    --exam: "Example ";
+    --rmk: "Remark ";
+    --pr: "Proof ";
+    --sol: "Solution ";
+} */
+
+:root {
+    --thm: "";
+    --defn: "";
+    --lem: "";
+    --cor: "";
+    --prop: "";
+    --exer: "";
+    --exam: "";
+    --rmk: "";
+    --pr: "";
+    --sol: "Solution ";
+}
+/* ------------------------------------------ */
+/*              Counter Settings              */
+
+body {
+    --chapnum: 0;
+    counter-reset: thmnum 0;
+    counter-reset: lemnum 0;
+    counter-reset: cornum 0;
+    counter-reset: propnum 0;
+    counter-reset: defnnum 0;
+    counter-reset: rmknum 0;
+    counter-reset: examnum 0;
+    counter-reset: exernum 0;
+}
+.section.level1 {
+    counter-reset: chapter var(--chapnum);
+}
+
+/* ------------------------------------------ */
+/*              Block Settings                */
+
+.TheoremF, .DefinitionF, .LemmaF, .CorollaryF,
+.PropositionF, .ExerciseF, .ExampleF, .RemarkF,
+.ProofF, .SolutionF {
+    display: block!important;
+    margin-bottom: 1em!important;
+    margin-top: 2em!important;
+    padding: 0 0.5em!important;
+    -moz-border-radius: 5px!important;
+    -webkit-border-radius: 5px!important;
+    border-radius: 5px!important;
+    height: 150px;
+    scrollbar-gutter: stable;   /* prevents layout shift when scrollbar appears */
+}
+
+.rmdexerF, .rmdsolF {
+    display: block!important;
+    margin-bottom: 1em!important;
+    margin-top: 2em!important;
+    padding: 0 0.5em!important;
+}
+
+.TheoremF::before, .DefinitionF::before, .LemmaF::before, .CorollaryF::before,
+.PropositionF::before, .ExerciseF::before, .ExampleF::before, .RemarkF::before,
+.ProofF::before, .SolutionF::before {
+    display: block!important;
+    font-weight: bold!important;
+    font-style: normal!important;
+    float: left!important;
+    -moz-border-radius: 5px!important;
+    -webkit-border-radius: 5px!important;
+    border-radius: 5px!important;
+    margin-left: 1em!important;
+    margin-top: -1em!important;
+    padding: 0 7px!important;
+}
+
+.rmdexerF::before, .rmdsolF::before{
+    font-style: normal!important;
+    font-weight: bold!important;
+    float: left!important;
+    padding-right:1em!important;
+}
+
+
+.TheoremF > p:first-child, .DefinitionF > p:first-child, .LemmaF > p:first-child, .CorollaryF > p:first-child,
+.PropositionF > p:first-child, .ExerciseF > p:first-child, .ExampleF > p:first-child, .RemarkF > p:first-child,
+.ProofF > p:first-child, .SolutionF > p:first-child {
+    clear: both!important;
+}
+
+
+/*              Theorem              */
+
+.TheoremF {
+    counter-increment: thmnum!important;
+    border: 1px solid #116656!important;
+    background-color: #BEF9E9!important;
+}
+
+.TheoremF::before {
+    color:white;
+    border: 1px solid #116656!important;
+    background: #116656!important;
+    content: var(--thm) attr(data-label) " " attr(title);
+}
+/* #content: var(--thm) counter(chapter)"."counter(thmnum) " " attr(title); */
+/*              Definition              */
+
+.DefinitionF {
+    counter-increment: defnnum!important;
+    border: 1px solid #62BD19!important;
+    background-color: #DFFFD4!important;
+}
+
+.DefinitionF::before {
+    color:white!important;
+    border: 1px solid #62BD19!important;
+    background: #62BD19!important;
+    content: var(--defn) attr(data-label) " " attr(title)!important;
+}
+
+/*              Lemma              */
+
+.LemmaF {
+    counter-increment: lemnum!important;
+    border: 1px solid #40BDE8!important;
+    background-color: #EEF9FF!important;
+}
+
+.LemmaF::before {
+    color:white!important;
+    border: 1px solid #40BDE8!important;
+    background: #40BDE8!important;
+    content: var(--lem) attr(data-label) " " attr(title)!important;
+}
+
+/*              Corollary              */
+
+.CorollaryF {
+    counter-increment: cornum!important;
+    border: 1px solid #009EE2!important;
+    background-color: #EDF5FF!important;
+}
+
+.CorollaryF::before {
+    color:white!important;
+    border: 1px solid #009EE2!important;
+    background: #009EE2!important;
+    content: var(--cor) attr(data-label) " " attr(title)!important;
+}
+
+/*              Proposition              */
+
+.PropositionF {
+    counter-increment: propnum!important;
+    border: 1px solid #FFCE09!important;
+    background-color: #FFFAF1!important;
+}
+
+.PropositionF::before {
+    color:white!important;
+    border: 1px solid #FFCE09!important;
+    background: #FFCE09!important;
+    content: var(--prop) attr(data-label) " " attr(title)!important;
+}
+
+/*              Exercise              */
+
+.ExerciseF {
+    counter-increment: exernum!important;
+    border: 1px solid #E90649!important;
+    background-color: #FFECEE!important;
+}
+
+.ExerciseF::before {
+    color:white!important;
+    border: 1px solid #E90649!important;
+    background: #E90649!important;
+    content: var(--exer) attr(data-label) " " attr(title)!important;
+}
+.rmdexer::before {
+    color: #E90649!important;
+    content: var(--exer)!important;
+}
+
+/*              Example              */
+
+.ExampleF {
+    counter-increment: examnum!important;
+    border: 1px solid #FF7300!important;
+    background-color: #FFF2F0!important;
+}
+
+.ExampleF::before {
+    color:white!important;
+    border: 1px solid #FF7300!important;
+    background: #FF7300!important;
+    content: var(--exam) attr(data-label) " " attr(title)!important;
+}
+
+/*              Remark              */
+
+.RemarkF {
+    counter-increment: rmknum!important;
+    border: 1px solid #FA9FCC!important;
+    background-color: #FEF6FA!important;
+}
+
+.RemarkF::before {
+    color:white!important;
+    border: 1px solid #FA9FCC!important;
+    background: #FA9FCC!important;
+    content: var(--rmk) attr(data-label) " " attr(title)!important;
+}
+
+/*              Proof              */
+
+.ProofF {
+    counter-increment: prnum!important;
+    border: 1px solid #FC766A!important;
+    background-color: #FEF3F2!important;
+}
+
+.ProofF::before {
+    color:white!important;
+    border: 1px solid #FC766A!important;
+    background: #FC766A!important;
+    content: var(--pr) attr(data-label) " " attr(title)!important;
+}
+
+/*              Solution              */
+
+.SolutionF {
+    counter-increment: solnum;
+    border: 1px solid #5B84B1!important;
+    background-color: #EAF2FF!important;
+}
+
+.SolutionF::before {
+    color:white!important;
+    border: 1px solid #5B84B1!important;
+    background: #5B84B1!important;
+    content: var(--sol) attr(data-label) " " attr(title)!important;
+}
+
+.rmdsolF::before {
+    color:#5B84B1!important;
+    content: var(--sol)!important;
+}
